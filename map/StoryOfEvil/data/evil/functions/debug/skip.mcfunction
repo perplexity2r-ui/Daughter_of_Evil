@@ -1,6 +1,13 @@
 # перейти к следующему акту (для теста)
 kill @e[tag=evil_foe]
 tag @s remove evil_p
+tag @s remove evil_seal
+tag @s remove evil_bells
+tag @s remove evil_lock
+tag @s remove evil_tir
+scoreboard players set @s evil.pz 0
+scoreboard players set @s evil.mg 0
+scoreboard players set @s evil.q 0
 tag @s remove evil_siege
 tag @s remove cam
 scoreboard players add @s evil.stage 1

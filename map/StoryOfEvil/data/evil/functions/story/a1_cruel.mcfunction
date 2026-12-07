@@ -4,3 +4,4 @@ tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Ты запомнишь эт
 playsound minecraft:block.bell.use master @s ~ ~ ~ 2 0.6
 scoreboard players set @s evil.stage 2
 tag @s remove evil_p
+function evil:pz/seal_start

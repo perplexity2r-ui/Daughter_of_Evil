@@ -29,6 +29,25 @@ KNOWN_BAD_BLOCKS = {
     "minecraft:cherry_planks": "появился в 1.20",
 }
 
+KNOWN_BAD_PARTICLES = {
+    "minecraft:electric_spark": "появился в 1.17",
+    "minecraft:glow": "появился в 1.17",
+    "minecraft:block_crack": "в 1.16.5 это minecraft:block <блок>",
+    "minecraft:snowflake": "появился в 1.17",
+    "minecraft:falling_spore_blossom": "появился в 1.17",
+    "minecraft:vibration": "появился в 1.17",
+    "minecraft:sonic_boom": "появился в 1.19",
+    "minecraft:sculk_soul": "появился в 1.19",
+    "minecraft:shriek": "появился в 1.19",
+}
+
+KNOWN_BAD_SOUNDS = {
+    "minecraft:block.amethyst_block": "появился в 1.17",
+    "minecraft:block.candle": "появился в 1.17",
+    "minecraft:item.bundle": "появился в 1.17",
+    "minecraft:block.sculk": "появился в 1.19",
+}
+
 errors = []
 warnings = []
 
@@ -110,9 +129,54 @@ def main():
             check_json_payload(line, where)
             braces_balanced(line, where)
 
+            for ch in line:
+                if ord(ch) > 0xFFFF:
+                    warnings.append(f"{where}: символ U+{ord(ch):X} вне BMP — в шрифте 1.16.5 его нет")
+                    break
+
             for bad, why in KNOWN_BAD_BLOCKS.items():
                 if bad in line:
                     errors.append(f"{where}: блок {bad} — {why}")
+
+            for m in re.finditer(r"\bparticle\s+([a-z0-9_.\-]+:[a-z0-9_./\-]+)", line):
+                name = m.group(1)
+                if name in KNOWN_BAD_PARTICLES:
+                    errors.append(f"{where}: частица {name} — {KNOWN_BAD_PARTICLES[name]}")
+            for m in re.finditer(r"\bplaysound\s+([a-z0-9_.\-]+:[a-z0-9_.\-]+)", line):
+                name = m.group(1)
+                if name in KNOWN_BAD_SOUNDS:
+                    errors.append(f"{where}: звук {name} — {KNOWN_BAD_SOUNDS[name]}")
+
+    # ── скоры: все используемые objective должны быть созданы в init ──────
+    defined = set()
+    init_path = os.path.join(functions_dir("evil"), "init.mcfunction")
+    with open(init_path, encoding="utf-8") as f:
+        for line in f:
+            m = re.match(r"scoreboard objectives add (\S+)", line.strip())
+            if m:
+                defined.add(m.group(1))
+
+    used = set()
+    obj_re = re.compile(r"(?:scores=\{|,|\{|\s)(evil\.[a-z0-9_]+)\s*[=:]")
+    for path in files:
+        rel = os.path.relpath(path, PACK)
+        with open(path, encoding="utf-8") as f:
+            for n, raw in enumerate(f.read().splitlines(), 1):
+                line = raw.strip()
+                if not line or line.startswith("#"):
+                    continue
+                for m in re.finditer(r"scoreboard players (?:set|add|remove|get|reset|enable|operation|test) "
+                                     r"\S+ (evil\.[a-z0-9_]+)", line):
+                    used.add(m.group(1))
+                for m in re.finditer(r"scores=\{([^}]*)\}", line):
+                    for part in m.group(1).split(","):
+                        name = part.split("=")[0].strip()
+                        if name.startswith("evil."):
+                            used.add(name)
+                for m in re.finditer(r'"objective"\s*:\s*"(evil\.[a-z0-9_]+)"', line):
+                    used.add(m.group(1))
+    for obj in sorted(used - defined):
+        errors.append(f"объектив {obj} используется, но не создан в init.mcfunction")
 
     # pack.mcmeta
     meta = os.path.join(ROOT, "map", "storyofevil_placeholder")

@@ -1692,6 +1692,17 @@ def k_camp(p, k):
     f.fill((CX + 34, y, CZ - 6), (CX + 34, y + 6, CZ - 6), "minecraft:oak_log")
     f.fill((CX + 34, y, CZ + 6), (CX + 34, y + 6, CZ + 6), "minecraft:oak_log")
     f.fill((CX + 34, y + 6, CZ - 6), (CX + 34, y + 6, CZ + 6), "minecraft:oak_log")
+    # ── стрельбище у частокола ────────────────────────────────────────────
+    f.fill((-272, G + 1, 24), (-248, G + 2, 24), "minecraft:dark_oak_planks")
+    f.fill((-272, G + 1, 25), (-248, G + 1, 25), "minecraft:stone_bricks")
+    f.fill((-268, G, 36), (-252, G, 36), "minecraft:oak_planks")
+    f.fill((-268, G + 1, 36), (-267, G + 1, 36), "minecraft:oak_fence")
+    f.fill((-253, G + 1, 36), (-252, G + 1, 36), "minecraft:oak_fence")
+    f.set((-246, G + 1, 23), "minecraft:barrel")
+    f.set((-246, G + 1, 24), "minecraft:target")
+    f.sign_post(-260, G + 1, 38, ["СТРЕЛЬБИЩЕ", "5 мишеней"], wood="spruce")
+    for tx in (-270, -265, -260, -255, -250):
+        f.set((tx, G + 2, 24), "minecraft:dark_oak_planks")
     f.sign_post(CX + 30, y, CZ, ["КРАСНАЯ", "ЗАРЯ"])
     # осадные машины
     f.fill((CX - 6, G, CZ - 36), (CX + 2, G, CZ - 30), "minecraft:oak_planks")
@@ -1817,6 +1828,61 @@ def massif(self, cx, cz, w, d, hpeak, snow=104, vert=False):
             if h > 4:
                 self.set((x, top + 1, a + 1), "minecraft:stone")
                 self.set((x, top + 1, b - 1), "minecraft:stone")
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  УСТРОЙСТВА ЗАГАДОК И МИНИ-ИГР
+#  Координаты совпадают с tools/gen_story.py (там же вся логика).
+# ═══════════════════════════════════════════════════════════════════════════
+def k_puzzles(p, k):
+    f = Fn(f"{k}_puzzles")
+    G = GROUND
+    FT = G + 3          # пол тронного зала
+
+    # ── тронный зал: три печати-рычага ────────────────────────────────────
+    for (x, label, color) in ((-14, "ОТЕЦ", p["wall"]),
+                              (-6, "ДОЧЬ", p["accent"]),
+                              (2, "КОРОНА", p["trim"])):
+        f.fill((x - 1, FT + 1, -12), (x + 1, FT + 1, -12), color)
+        f.fill((x, FT + 2, -12), (x, FT + 2, -12), "minecraft:chiseled_stone_bricks")
+        f.cmd(f"setblock {x} {FT + 3} -12 minecraft:lever[face=floor,facing=east,powered=false]")
+        f.set((x, FT + 1, -13), "minecraft:lantern")
+        f.sign_post(x, FT + 1, -10, [label], wood="spruce")
+    f.sign_post(6, FT + 1, -12, ["ПЕЧАТИ", "дочь", "отец", "корона"], wood="spruce")
+
+    # ── малая сокровищница: ниша с решёткой ───────────────────────────────
+    f.fill((29, FT + 1, -45), (33, FT + 4, -37), p["wall"], "hollow")
+    f.ring(28, -46, 34, -36, FT + 5, p["trim"], 1)
+    f.fill((29, FT + 1, -43), (29, FT + 3, -39), "minecraft:iron_bars")
+    f.set((31, FT + 2, -41), 'minecraft:chest[facing=west,type=single]{LootTable:"minecraft:empty"}')
+    f.set((29, FT + 4, -45), "minecraft:lantern")
+    f.set((33, FT + 4, -45), "minecraft:lantern")
+    f.sign_post(27, FT + 1, -41, ["СОКРОВИЩНИЦА"], wood="spruce")
+
+    # ── звонница на площади деревни (колокольчики) ────────────────────────
+    f.fill((9, G + 1, 238), (17, G + 1, 238), p["stone"])
+    f.fill((9, G + 2, 238), (17, G + 2, 238), p["wall"])
+    for x in (10, 12, 14, 16):
+        f.cmd(f"setblock {x} {G + 2} 239 minecraft:oak_button[face=wall,facing=south,powered=false]")
+        f.set((x, G + 3, 238), "minecraft:note_block[instrument=bell,note=6,powered=false]")
+        f.set((x, G + 1, 238), p["accent"])
+    f.fill((9, G + 1, 238), (17, G + 1, 238), p["stone"])
+    f.sign_post(13, G + 1, 244, ["ЗВОННИЦА", "повтори мелодию"], wood="spruce")
+    f.set((9, G + 1, 240), "minecraft:lantern")
+    f.set((17, G + 1, 240), "minecraft:lantern")
+
+    # ── таможенная стойка с кодовым замком (набережная) ───────────────────
+    f.fill((-23, G + 1, 346), (-17, G + 1, 346), p["stone"])
+    f.fill((-23, G + 1, 347), (-17, G + 3, 347), p["trim"])
+    for x in (-22, -20, -18):
+        f.cmd(f"setblock {x} {G + 2} 346 minecraft:stone_button[face=wall,facing=north,powered=false]")
+    f.cmd(f"setblock -20 {G + 3} 346 minecraft:stone_button[face=wall,facing=north,powered=false]")
+    f.set((-23, G + 2, 346), "minecraft:lantern")
+    f.set((-17, G + 2, 346), "minecraft:lantern")
+    f.sign_post(-20, G + 1, 344, ["ТАМОЖНЯ", "код на журнал"], wood="spruce")
+    for x in (-22, -20, -18):
+        f.set((x, G + 1, 347), p["dark"])
+    return f
 
 
 HELPERS = [massif, pond, gable_roof_z, thatch_roof, rock, garden, cathedral, warehouse,
@@ -2028,6 +2094,7 @@ def kingdom_plan(k):
         (k_quarry(p, k), PATCHES[1][1:]),
         (flatten(f"{k}_flatten_fort", *PATCHES[2][1:]), PATCHES[2][1:]),
         (k_fort(p, k), PATCHES[2][1:]),
+        (k_puzzles(p, k), CORE),
         (k_wild(p, k), "WILD"),
     ]
     if k == "lucifenia":
@@ -2052,9 +2119,13 @@ def main():
         plan = kingdom_plan(k)
 
         load = Fn(f"{k}_load")
+        seen = set()
         for (_, rect) in plan:
             for rr in (WILD_RECTS if rect == "WILD" else [rect]):
                 for c in forceload_cmds(*rr, "add"):
+                    if c in seen:
+                        continue
+                    seen.add(c)
                     load.cmd(c)
         delay += 1
         steps.append((delay, load.save(), dim))
@@ -2066,9 +2137,13 @@ def main():
                 steps.append((delay, ref, dim))
 
         un = Fn(f"{k}_unload")
+        seen = set()
         for (_, rect) in plan:
             for rr in (WILD_RECTS if rect == "WILD" else [rect]):
                 for c in forceload_cmds(*rr, "remove"):
+                    if c in seen:
+                        continue
+                    seen.add(c)
                     un.cmd(c)
         delay += 1
         steps.append((delay, un.save(), dim))

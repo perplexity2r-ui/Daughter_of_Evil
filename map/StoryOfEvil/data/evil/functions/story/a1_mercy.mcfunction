@@ -4,3 +4,4 @@ tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Министр выдыха�
 playsound minecraft:entity.villager.yes master @s ~ ~ ~ 1 1
 scoreboard players set @s evil.stage 2
 tag @s remove evil_p
+function evil:pz/seal_start

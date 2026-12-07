@@ -5,7 +5,6 @@ tellraw @s [{"text":"▍","color":"red"},{"text":"Жермен","color":"red","b
 function evil:items/scarf
 tellraw @s [{"text":"","color":"white"}]
 tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Ты надеваешь красный шарф. Он пахнет дымом и надеждой.","color":"gray","italic":true}]
-effect give @s minecraft:blindness 1 0 true
-function evil:player/tp_court
-scoreboard players set @s evil.stage 9
-tag @s remove evil_p
+tellraw @s [{"text":"","color":"white"}]
+tellraw @s [{"text": "▍", "color": "red"}, {"text": "Жермен", "color": "red", "bold": true}, {"text": " — Но сперва докажи, что рука твёрдая. Мишени на валу, лук — у тебя."}]
+function evil:mg/tir_start

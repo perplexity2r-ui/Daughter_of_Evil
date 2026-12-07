@@ -10,8 +10,8 @@ tellraw @s [{"text":"▍","color":"green"},{"text":"Зелёноволосая �
 tellraw @s [{"text":"","color":"white"}]
 tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Ты узнаёшь её сразу: Микаэла. Та, из-за которой горит приказ в кармане.","color":"gray","italic":true}]
 playsound minecraft:entity.villager.ambient master @s ~ ~ ~ 0.6 1.3
-scoreboard players set @s evil.stage 4
 tag @s remove evil_p
+function evil:mg/bells_start
 
 # атмосфера: зелёный полдень
 time set 3800

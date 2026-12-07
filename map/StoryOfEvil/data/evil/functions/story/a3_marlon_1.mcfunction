@@ -5,7 +5,7 @@ tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Порт Марлона. С�
 tellraw @s [{"text":"◈ ","color":"gray"},{"text":"На пирсе стоит человек в синем плаще. Он смотрит на воду, а не на тебя.","color":"gray","italic":true}]
 tellraw @s [{"text":"","color":"white"}]
 tellraw @s [{"text":"▍","color":"blue"},{"text":"Кайл","color":"blue","bold":true},{"text":" — Ты от неё. У тебя её почерк даже в том, как ты стоишь.","color":"white"}]
-schedule function evil:story/a3_marlon_2 70t
+function evil:pz/lock_start
 
 # атмосфера: закат над морем
 time set 12400

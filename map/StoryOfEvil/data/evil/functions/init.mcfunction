@@ -9,6 +9,17 @@ scoreboard objectives add evil.f2 dummy "Выбор игрока II"
 scoreboard objectives add evil.wave dummy "Волна боя"
 scoreboard objectives add evil.tmp dummy
 scoreboard objectives add evil.kills dummy "Побеждено"
+scoreboard objectives add evil.pz dummy "Загадки"
+scoreboard objectives add evil.mg dummy "Мини-игры"
+scoreboard objectives add evil.i dummy
+scoreboard objectives add evil.t dummy
+scoreboard objectives add evil.hits dummy
+scoreboard objectives add evil.q dummy
+scoreboard objectives add evil.rid dummy
+scoreboard objectives add evil.d1 dummy
+scoreboard objectives add evil.d2 dummy
+scoreboard objectives add evil.d3 dummy
+scoreboard objectives add evil.rp dummy "Очки"
 
 # --- правила мира --------------------------------------------
 gamerule doMobSpawning false

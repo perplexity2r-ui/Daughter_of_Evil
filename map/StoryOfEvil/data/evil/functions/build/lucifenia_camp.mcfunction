@@ -188,6 +188,20 @@ fill -226 65 75 -226 67 75 minecraft:oak_log
 fill -226 65 39 -226 71 39 minecraft:oak_log
 fill -226 65 51 -226 71 51 minecraft:oak_log
 fill -226 71 39 -226 71 51 minecraft:oak_log
+fill -272 65 24 -248 66 24 minecraft:dark_oak_planks
+fill -272 65 25 -248 65 25 minecraft:stone_bricks
+fill -268 64 36 -252 64 36 minecraft:oak_planks
+fill -268 65 36 -267 65 36 minecraft:oak_fence
+fill -253 65 36 -252 65 36 minecraft:oak_fence
+setblock -246 65 23 minecraft:barrel
+setblock -246 65 24 minecraft:target
+setblock -260 64 38 minecraft:oak_planks
+setblock -260 65 38 minecraft:spruce_sign{Text1:'{"text":"СТРЕЛЬБИЩЕ","color":"black"}',Text2:'{"text":"5 мишеней","color":"black"}'}
+setblock -270 66 24 minecraft:dark_oak_planks
+setblock -265 66 24 minecraft:dark_oak_planks
+setblock -260 66 24 minecraft:dark_oak_planks
+setblock -255 66 24 minecraft:dark_oak_planks
+setblock -250 66 24 minecraft:dark_oak_planks
 setblock -230 64 45 minecraft:oak_planks
 setblock -230 65 45 minecraft:oak_sign{Text1:'{"text":"КРАСНАЯ","color":"black"}',Text2:'{"text":"ЗАРЯ","color":"black"}'}
 fill -266 64 9 -258 64 15 minecraft:oak_planks
