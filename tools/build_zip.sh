@@ -18,3 +18,4 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             n += 1
 print(f"{out}: {n} файлов, {os.path.getsize(out)//1024} КБ")
 PY
+python3 tools/make_world.py
