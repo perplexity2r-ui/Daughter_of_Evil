@@ -1,0 +1,2 @@
+# «Королевский указ» — предмет-задание первого акта
+give @s minecraft:paper{CustomModelData:201,display:{Name:'{"text":"Королевский указ","color":"gold","italic":false}',Lore:['{"text":"Печать Люцифении. Красный воск ещё тёплый.","color":"gray","italic":true}','{"text":"«В зелёном краю — убавить зелёного».","color":"dark_red","italic":true}','{"text":"Подпись: Р. Люцифен д’Отриш","color":"dark_gray","italic":true}']}}
