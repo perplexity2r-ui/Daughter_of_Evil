@@ -1,75 +1,148 @@
-# Пошаговая сборка мира: одна операция за тик
+# Пошаговая сборка трёх королевств: одна операция за тик
 scoreboard players add #bstep evil.tmp 1
-execute if score #bstep evil.tmp matches 1 run function evil:build/load_capital
-execute if score #bstep evil.tmp matches 10 run function evil:build/north_ridge
-execute if score #bstep evil.tmp matches 11 run function evil:build/castle_grounds
-execute if score #bstep evil.tmp matches 12 run function evil:build/castle_walls
-execute if score #bstep evil.tmp matches 13 run function evil:build/castle_keep
-execute if score #bstep evil.tmp matches 14 run function evil:build/castle_hall
-execute if score #bstep evil.tmp matches 15 run function evil:build/castle_wings
-execute if score #bstep evil.tmp matches 16 run function evil:build/city_walls
-execute if score #bstep evil.tmp matches 17 run function evil:build/city_north
-execute if score #bstep evil.tmp matches 18 run function evil:build/city_plaza
-execute if score #bstep evil.tmp matches 19 run function evil:build/city_south
-execute if score #bstep evil.tmp matches 20 run function evil:build/east_farm
-execute if score #bstep evil.tmp matches 21 run function evil:build/wild_capital_1
-execute if score #bstep evil.tmp matches 22 run function evil:build/wild_capital_2
-execute if score #bstep evil.tmp matches 23 run function evil:build/wild_capital_3
-execute if score #bstep evil.tmp matches 24 run function evil:build/wild_capital_4
-execute if score #bstep evil.tmp matches 25 run function evil:build/unload_capital
-execute if score #bstep evil.tmp matches 26 run function evil:build/load_south
-execute if score #bstep evil.tmp matches 35 run function evil:build/south_landmarks
-execute if score #bstep evil.tmp matches 36 run function evil:build/wild_south_1
-execute if score #bstep evil.tmp matches 37 run function evil:build/wild_south_2
-execute if score #bstep evil.tmp matches 38 run function evil:build/wild_south_3
-execute if score #bstep evil.tmp matches 39 run function evil:build/wild_south_4
-execute if score #bstep evil.tmp matches 40 run function evil:build/unload_south
-execute if score #bstep evil.tmp matches 41 run function evil:build/load_marlon
-execute if score #bstep evil.tmp matches 50 run function evil:build/marlon_town
-execute if score #bstep evil.tmp matches 51 run function evil:build/marlon_harbor
-execute if score #bstep evil.tmp matches 52 run function evil:build/marlon_ships
-execute if score #bstep evil.tmp matches 53 run function evil:build/wild_marlon_1
-execute if score #bstep evil.tmp matches 54 run function evil:build/wild_marlon_2
-execute if score #bstep evil.tmp matches 55 run function evil:build/wild_marlon_3
-execute if score #bstep evil.tmp matches 56 run function evil:build/wild_marlon_4
-execute if score #bstep evil.tmp matches 57 run function evil:build/unload_marlon
-execute if score #bstep evil.tmp matches 58 run function evil:build/load_elphegort
-execute if score #bstep evil.tmp matches 67 run function evil:build/elph_forest
-execute if score #bstep evil.tmp matches 68 run function evil:build/elph_village
-execute if score #bstep evil.tmp matches 69 run function evil:build/elph_river
-execute if score #bstep evil.tmp matches 70 run function evil:build/elph_shrine
-execute if score #bstep evil.tmp matches 71 run function evil:build/unload_elphegort
-execute if score #bstep evil.tmp matches 72 run function evil:build/load_camp
-execute if score #bstep evil.tmp matches 81 run function evil:build/camp_main
-execute if score #bstep evil.tmp matches 82 run function evil:build/camp_siege
-execute if score #bstep evil.tmp matches 83 run function evil:build/wild_camp_1
-execute if score #bstep evil.tmp matches 84 run function evil:build/wild_camp_2
-execute if score #bstep evil.tmp matches 85 run function evil:build/wild_camp_3
-execute if score #bstep evil.tmp matches 86 run function evil:build/wild_camp_4
-execute if score #bstep evil.tmp matches 87 run function evil:build/unload_camp
-execute if score #bstep evil.tmp matches 88 run function evil:build/load_west
-execute if score #bstep evil.tmp matches 97 run function evil:build/west_landmarks
-execute if score #bstep evil.tmp matches 98 run function evil:build/wild_west_1
-execute if score #bstep evil.tmp matches 99 run function evil:build/wild_west_2
-execute if score #bstep evil.tmp matches 100 run function evil:build/wild_west_3
-execute if score #bstep evil.tmp matches 101 run function evil:build/wild_west_4
-execute if score #bstep evil.tmp matches 102 run function evil:build/unload_west
-execute if score #bstep evil.tmp matches 103 run function evil:build/load_out_e
-execute if score #bstep evil.tmp matches 112 run function evil:build/wild_out_e_1
-execute if score #bstep evil.tmp matches 113 run function evil:build/wild_out_e_2
-execute if score #bstep evil.tmp matches 114 run function evil:build/wild_out_e_3
-execute if score #bstep evil.tmp matches 115 run function evil:build/wild_out_e_4
-execute if score #bstep evil.tmp matches 116 run function evil:build/unload_out_e
-execute if score #bstep evil.tmp matches 117 run function evil:build/load_out_w
-execute if score #bstep evil.tmp matches 126 run function evil:build/wild_out_w_1
-execute if score #bstep evil.tmp matches 127 run function evil:build/wild_out_w_2
-execute if score #bstep evil.tmp matches 128 run function evil:build/wild_out_w_3
-execute if score #bstep evil.tmp matches 129 run function evil:build/wild_out_w_4
-execute if score #bstep evil.tmp matches 130 run function evil:build/unload_out_w
-execute if score #bstep evil.tmp matches 131 run function evil:build/load_out_s
-execute if score #bstep evil.tmp matches 140 run function evil:build/wild_out_s_1
-execute if score #bstep evil.tmp matches 141 run function evil:build/wild_out_s_2
-execute if score #bstep evil.tmp matches 142 run function evil:build/wild_out_s_3
-execute if score #bstep evil.tmp matches 143 run function evil:build/wild_out_s_4
-execute if score #bstep evil.tmp matches 144 run function evil:build/unload_out_s
-execute if score #bstep evil.tmp matches 152 run function evil:build/finish
+execute if score #bstep evil.tmp matches 1 run execute in evil:lucifenia run function evil:build/lucifenia_load
+execute if score #bstep evil.tmp matches 10 run execute in evil:lucifenia run function evil:build/lucifenia_flatten_core
+execute if score #bstep evil.tmp matches 11 run execute in evil:lucifenia run function evil:build/lucifenia_castle_grounds
+execute if score #bstep evil.tmp matches 12 run execute in evil:lucifenia run function evil:build/lucifenia_castle_walls_p1
+execute if score #bstep evil.tmp matches 13 run execute in evil:lucifenia run function evil:build/lucifenia_castle_walls_p2
+execute if score #bstep evil.tmp matches 14 run execute in evil:lucifenia run function evil:build/lucifenia_castle_walls_p3
+execute if score #bstep evil.tmp matches 15 run execute in evil:lucifenia run function evil:build/lucifenia_castle_keep
+execute if score #bstep evil.tmp matches 16 run execute in evil:lucifenia run function evil:build/lucifenia_castle_hall
+execute if score #bstep evil.tmp matches 17 run execute in evil:lucifenia run function evil:build/lucifenia_castle_side_p1
+execute if score #bstep evil.tmp matches 18 run execute in evil:lucifenia run function evil:build/lucifenia_castle_side_p2
+execute if score #bstep evil.tmp matches 19 run execute in evil:lucifenia run function evil:build/lucifenia_castle_gardens_p1
+execute if score #bstep evil.tmp matches 20 run execute in evil:lucifenia run function evil:build/lucifenia_castle_gardens_p2
+execute if score #bstep evil.tmp matches 21 run execute in evil:lucifenia run function evil:build/lucifenia_city_walls_p1
+execute if score #bstep evil.tmp matches 22 run execute in evil:lucifenia run function evil:build/lucifenia_city_walls_p2
+execute if score #bstep evil.tmp matches 23 run execute in evil:lucifenia run function evil:build/lucifenia_city_walls_p3
+execute if score #bstep evil.tmp matches 24 run execute in evil:lucifenia run function evil:build/lucifenia_city_blocks
+execute if score #bstep evil.tmp matches 25 run execute in evil:lucifenia run function evil:build/lucifenia_city_landmarks_p1
+execute if score #bstep evil.tmp matches 26 run execute in evil:lucifenia run function evil:build/lucifenia_city_landmarks_p2
+execute if score #bstep evil.tmp matches 27 run execute in evil:lucifenia run function evil:build/lucifenia_greenery
+execute if score #bstep evil.tmp matches 28 run execute in evil:lucifenia run function evil:build/lucifenia_village
+execute if score #bstep evil.tmp matches 29 run execute in evil:lucifenia run function evil:build/lucifenia_port_p1
+execute if score #bstep evil.tmp matches 30 run execute in evil:lucifenia run function evil:build/lucifenia_port_p2
+execute if score #bstep evil.tmp matches 31 run execute in evil:lucifenia run function evil:build/lucifenia_flatten_farm
+execute if score #bstep evil.tmp matches 32 run execute in evil:lucifenia run function evil:build/lucifenia_farm
+execute if score #bstep evil.tmp matches 33 run execute in evil:lucifenia run function evil:build/lucifenia_flatten_quarry
+execute if score #bstep evil.tmp matches 34 run execute in evil:lucifenia run function evil:build/lucifenia_quarry
+execute if score #bstep evil.tmp matches 35 run execute in evil:lucifenia run function evil:build/lucifenia_flatten_fort
+execute if score #bstep evil.tmp matches 36 run execute in evil:lucifenia run function evil:build/lucifenia_fort_p1
+execute if score #bstep evil.tmp matches 37 run execute in evil:lucifenia run function evil:build/lucifenia_fort_p2
+execute if score #bstep evil.tmp matches 38 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p1
+execute if score #bstep evil.tmp matches 39 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p2
+execute if score #bstep evil.tmp matches 40 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p3
+execute if score #bstep evil.tmp matches 41 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p4
+execute if score #bstep evil.tmp matches 42 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p5
+execute if score #bstep evil.tmp matches 43 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p6
+execute if score #bstep evil.tmp matches 44 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p7
+execute if score #bstep evil.tmp matches 45 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p8
+execute if score #bstep evil.tmp matches 46 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p9
+execute if score #bstep evil.tmp matches 47 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p10
+execute if score #bstep evil.tmp matches 48 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p11
+execute if score #bstep evil.tmp matches 49 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p12
+execute if score #bstep evil.tmp matches 50 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p13
+execute if score #bstep evil.tmp matches 51 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p14
+execute if score #bstep evil.tmp matches 52 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p15
+execute if score #bstep evil.tmp matches 53 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p16
+execute if score #bstep evil.tmp matches 54 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p17
+execute if score #bstep evil.tmp matches 55 run execute in evil:lucifenia run function evil:build/lucifenia_wild_p18
+execute if score #bstep evil.tmp matches 56 run execute in evil:lucifenia run function evil:build/lucifenia_flatten_camp
+execute if score #bstep evil.tmp matches 57 run execute in evil:lucifenia run function evil:build/lucifenia_camp
+execute if score #bstep evil.tmp matches 58 run execute in evil:lucifenia run function evil:build/lucifenia_unload
+execute if score #bstep evil.tmp matches 63 run execute in evil:elphegort run function evil:build/elphegort_load
+execute if score #bstep evil.tmp matches 72 run execute in evil:elphegort run function evil:build/elphegort_flatten_core
+execute if score #bstep evil.tmp matches 73 run execute in evil:elphegort run function evil:build/elphegort_castle_grounds
+execute if score #bstep evil.tmp matches 74 run execute in evil:elphegort run function evil:build/elphegort_castle_walls_p1
+execute if score #bstep evil.tmp matches 75 run execute in evil:elphegort run function evil:build/elphegort_castle_walls_p2
+execute if score #bstep evil.tmp matches 76 run execute in evil:elphegort run function evil:build/elphegort_castle_walls_p3
+execute if score #bstep evil.tmp matches 77 run execute in evil:elphegort run function evil:build/elphegort_castle_keep
+execute if score #bstep evil.tmp matches 78 run execute in evil:elphegort run function evil:build/elphegort_castle_hall
+execute if score #bstep evil.tmp matches 79 run execute in evil:elphegort run function evil:build/elphegort_castle_side_p1
+execute if score #bstep evil.tmp matches 80 run execute in evil:elphegort run function evil:build/elphegort_castle_side_p2
+execute if score #bstep evil.tmp matches 81 run execute in evil:elphegort run function evil:build/elphegort_castle_gardens_p1
+execute if score #bstep evil.tmp matches 82 run execute in evil:elphegort run function evil:build/elphegort_castle_gardens_p2
+execute if score #bstep evil.tmp matches 83 run execute in evil:elphegort run function evil:build/elphegort_city_walls_p1
+execute if score #bstep evil.tmp matches 84 run execute in evil:elphegort run function evil:build/elphegort_city_walls_p2
+execute if score #bstep evil.tmp matches 85 run execute in evil:elphegort run function evil:build/elphegort_city_walls_p3
+execute if score #bstep evil.tmp matches 86 run execute in evil:elphegort run function evil:build/elphegort_city_blocks
+execute if score #bstep evil.tmp matches 87 run execute in evil:elphegort run function evil:build/elphegort_city_landmarks_p1
+execute if score #bstep evil.tmp matches 88 run execute in evil:elphegort run function evil:build/elphegort_city_landmarks_p2
+execute if score #bstep evil.tmp matches 89 run execute in evil:elphegort run function evil:build/elphegort_greenery
+execute if score #bstep evil.tmp matches 90 run execute in evil:elphegort run function evil:build/elphegort_village
+execute if score #bstep evil.tmp matches 91 run execute in evil:elphegort run function evil:build/elphegort_port_p1
+execute if score #bstep evil.tmp matches 92 run execute in evil:elphegort run function evil:build/elphegort_port_p2
+execute if score #bstep evil.tmp matches 93 run execute in evil:elphegort run function evil:build/elphegort_flatten_farm
+execute if score #bstep evil.tmp matches 94 run execute in evil:elphegort run function evil:build/elphegort_farm
+execute if score #bstep evil.tmp matches 95 run execute in evil:elphegort run function evil:build/elphegort_flatten_quarry
+execute if score #bstep evil.tmp matches 96 run execute in evil:elphegort run function evil:build/elphegort_quarry
+execute if score #bstep evil.tmp matches 97 run execute in evil:elphegort run function evil:build/elphegort_flatten_fort
+execute if score #bstep evil.tmp matches 98 run execute in evil:elphegort run function evil:build/elphegort_fort_p1
+execute if score #bstep evil.tmp matches 99 run execute in evil:elphegort run function evil:build/elphegort_fort_p2
+execute if score #bstep evil.tmp matches 100 run execute in evil:elphegort run function evil:build/elphegort_wild_p1
+execute if score #bstep evil.tmp matches 101 run execute in evil:elphegort run function evil:build/elphegort_wild_p2
+execute if score #bstep evil.tmp matches 102 run execute in evil:elphegort run function evil:build/elphegort_wild_p3
+execute if score #bstep evil.tmp matches 103 run execute in evil:elphegort run function evil:build/elphegort_wild_p4
+execute if score #bstep evil.tmp matches 104 run execute in evil:elphegort run function evil:build/elphegort_wild_p5
+execute if score #bstep evil.tmp matches 105 run execute in evil:elphegort run function evil:build/elphegort_wild_p6
+execute if score #bstep evil.tmp matches 106 run execute in evil:elphegort run function evil:build/elphegort_wild_p7
+execute if score #bstep evil.tmp matches 107 run execute in evil:elphegort run function evil:build/elphegort_wild_p8
+execute if score #bstep evil.tmp matches 108 run execute in evil:elphegort run function evil:build/elphegort_wild_p9
+execute if score #bstep evil.tmp matches 109 run execute in evil:elphegort run function evil:build/elphegort_wild_p10
+execute if score #bstep evil.tmp matches 110 run execute in evil:elphegort run function evil:build/elphegort_wild_p11
+execute if score #bstep evil.tmp matches 111 run execute in evil:elphegort run function evil:build/elphegort_wild_p12
+execute if score #bstep evil.tmp matches 112 run execute in evil:elphegort run function evil:build/elphegort_wild_p13
+execute if score #bstep evil.tmp matches 113 run execute in evil:elphegort run function evil:build/elphegort_wild_p14
+execute if score #bstep evil.tmp matches 114 run execute in evil:elphegort run function evil:build/elphegort_wild_p15
+execute if score #bstep evil.tmp matches 115 run execute in evil:elphegort run function evil:build/elphegort_wild_p16
+execute if score #bstep evil.tmp matches 116 run execute in evil:elphegort run function evil:build/elphegort_wild_p17
+execute if score #bstep evil.tmp matches 117 run execute in evil:elphegort run function evil:build/elphegort_wild_p18
+execute if score #bstep evil.tmp matches 118 run execute in evil:elphegort run function evil:build/elphegort_unload
+execute if score #bstep evil.tmp matches 123 run execute in evil:marlon run function evil:build/marlon_load
+execute if score #bstep evil.tmp matches 132 run execute in evil:marlon run function evil:build/marlon_flatten_core
+execute if score #bstep evil.tmp matches 133 run execute in evil:marlon run function evil:build/marlon_castle_grounds
+execute if score #bstep evil.tmp matches 134 run execute in evil:marlon run function evil:build/marlon_castle_walls_p1
+execute if score #bstep evil.tmp matches 135 run execute in evil:marlon run function evil:build/marlon_castle_walls_p2
+execute if score #bstep evil.tmp matches 136 run execute in evil:marlon run function evil:build/marlon_castle_walls_p3
+execute if score #bstep evil.tmp matches 137 run execute in evil:marlon run function evil:build/marlon_castle_keep
+execute if score #bstep evil.tmp matches 138 run execute in evil:marlon run function evil:build/marlon_castle_hall
+execute if score #bstep evil.tmp matches 139 run execute in evil:marlon run function evil:build/marlon_castle_side_p1
+execute if score #bstep evil.tmp matches 140 run execute in evil:marlon run function evil:build/marlon_castle_side_p2
+execute if score #bstep evil.tmp matches 141 run execute in evil:marlon run function evil:build/marlon_castle_gardens_p1
+execute if score #bstep evil.tmp matches 142 run execute in evil:marlon run function evil:build/marlon_castle_gardens_p2
+execute if score #bstep evil.tmp matches 143 run execute in evil:marlon run function evil:build/marlon_city_walls_p1
+execute if score #bstep evil.tmp matches 144 run execute in evil:marlon run function evil:build/marlon_city_walls_p2
+execute if score #bstep evil.tmp matches 145 run execute in evil:marlon run function evil:build/marlon_city_walls_p3
+execute if score #bstep evil.tmp matches 146 run execute in evil:marlon run function evil:build/marlon_city_blocks
+execute if score #bstep evil.tmp matches 147 run execute in evil:marlon run function evil:build/marlon_city_landmarks_p1
+execute if score #bstep evil.tmp matches 148 run execute in evil:marlon run function evil:build/marlon_city_landmarks_p2
+execute if score #bstep evil.tmp matches 149 run execute in evil:marlon run function evil:build/marlon_greenery
+execute if score #bstep evil.tmp matches 150 run execute in evil:marlon run function evil:build/marlon_village
+execute if score #bstep evil.tmp matches 151 run execute in evil:marlon run function evil:build/marlon_port_p1
+execute if score #bstep evil.tmp matches 152 run execute in evil:marlon run function evil:build/marlon_port_p2
+execute if score #bstep evil.tmp matches 153 run execute in evil:marlon run function evil:build/marlon_flatten_farm
+execute if score #bstep evil.tmp matches 154 run execute in evil:marlon run function evil:build/marlon_farm
+execute if score #bstep evil.tmp matches 155 run execute in evil:marlon run function evil:build/marlon_flatten_quarry
+execute if score #bstep evil.tmp matches 156 run execute in evil:marlon run function evil:build/marlon_quarry
+execute if score #bstep evil.tmp matches 157 run execute in evil:marlon run function evil:build/marlon_flatten_fort
+execute if score #bstep evil.tmp matches 158 run execute in evil:marlon run function evil:build/marlon_fort_p1
+execute if score #bstep evil.tmp matches 159 run execute in evil:marlon run function evil:build/marlon_fort_p2
+execute if score #bstep evil.tmp matches 160 run execute in evil:marlon run function evil:build/marlon_wild_p1
+execute if score #bstep evil.tmp matches 161 run execute in evil:marlon run function evil:build/marlon_wild_p2
+execute if score #bstep evil.tmp matches 162 run execute in evil:marlon run function evil:build/marlon_wild_p3
+execute if score #bstep evil.tmp matches 163 run execute in evil:marlon run function evil:build/marlon_wild_p4
+execute if score #bstep evil.tmp matches 164 run execute in evil:marlon run function evil:build/marlon_wild_p5
+execute if score #bstep evil.tmp matches 165 run execute in evil:marlon run function evil:build/marlon_wild_p6
+execute if score #bstep evil.tmp matches 166 run execute in evil:marlon run function evil:build/marlon_wild_p7
+execute if score #bstep evil.tmp matches 167 run execute in evil:marlon run function evil:build/marlon_wild_p8
+execute if score #bstep evil.tmp matches 168 run execute in evil:marlon run function evil:build/marlon_wild_p9
+execute if score #bstep evil.tmp matches 169 run execute in evil:marlon run function evil:build/marlon_wild_p10
+execute if score #bstep evil.tmp matches 170 run execute in evil:marlon run function evil:build/marlon_wild_p11
+execute if score #bstep evil.tmp matches 171 run execute in evil:marlon run function evil:build/marlon_wild_p12
+execute if score #bstep evil.tmp matches 172 run execute in evil:marlon run function evil:build/marlon_wild_p13
+execute if score #bstep evil.tmp matches 173 run execute in evil:marlon run function evil:build/marlon_wild_p14
+execute if score #bstep evil.tmp matches 174 run execute in evil:marlon run function evil:build/marlon_wild_p15
+execute if score #bstep evil.tmp matches 175 run execute in evil:marlon run function evil:build/marlon_wild_p16
+execute if score #bstep evil.tmp matches 176 run execute in evil:marlon run function evil:build/marlon_wild_p17
+execute if score #bstep evil.tmp matches 177 run execute in evil:marlon run function evil:build/marlon_unload
+execute if score #bstep evil.tmp matches 189 run function evil:build/finish

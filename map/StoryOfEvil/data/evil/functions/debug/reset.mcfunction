@@ -9,7 +9,7 @@ scoreboard players set @s evil.flag 0
 scoreboard players set @s evil.f2 0
 gamemode adventure @s
 effect clear @s
-execute in evil:lucifenia run tp @s 0 8 -4 180 0
+function evil:player/tp_throne
 title @s times 10 50 10
 title @s subtitle {"text":"глава перезапущена","color":"gray"}
 title @s title {"text":"СБРОС","color":"red","bold":true}

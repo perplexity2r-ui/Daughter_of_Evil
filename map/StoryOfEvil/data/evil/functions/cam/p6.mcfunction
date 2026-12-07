@@ -1,2 +1,2 @@
-execute in evil:lucifenia run tp @a[tag=cam] 0 17 42 180 0
-schedule function evil:cam/p7 5t
+# камера p6
+execute in evil:lucifenia run tp @a[tag=cam] 0 87 208 180 7

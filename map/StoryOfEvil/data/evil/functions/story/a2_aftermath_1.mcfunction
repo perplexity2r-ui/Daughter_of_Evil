@@ -8,7 +8,7 @@ tellraw @s [{"text":"▍","color":"aqua"},{"text":"Аллен","color":"aqua","b
 tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Ты уходишь с зелёной слезой в кармане и с чем-то тяжёлым под рёбрами.","color":"gray","italic":true}]
 function evil:items/tear
 effect give @s minecraft:blindness 1 0 true
-execute in evil:lucifenia run tp @s 0 5 300 0 0
+function evil:player/tp_marlon_port
 scoreboard players set @s evil.stage 7
 tag @s remove evil_p
 title @s times 10 50 10

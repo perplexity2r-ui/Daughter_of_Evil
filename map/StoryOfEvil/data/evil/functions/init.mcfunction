@@ -25,6 +25,12 @@ gamerule commandBlockOutput false
 gamerule logAdminCommands false
 gamerule sendCommandFeedback false
 gamerule showDeathMessages true
+# --- границы королевств: 20 500 × 20 500 блоков -----------------
+worldborder center 0 0
+worldborder set 20500
+worldborder damage amount 0.4
+worldborder warning distance 40
+
 difficulty normal
 time set 6000
 weather clear 1000000

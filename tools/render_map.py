@@ -47,7 +47,16 @@ C = {
     "farmland": (95, 65, 42), "wheat": (200, 180, 70), "carrots": (230, 130, 30),
     "beetroots": (140, 40, 50), "lily_pad": (60, 130, 50), "iron_bars": (150, 150, 150),
     "oak_fence": (140, 110, 65), "spruce_fence": (100, 75, 45), "chain": (120, 120, 130),
-    "granite": (150, 100, 90),
+    "granite": (150, 100, 90), "prismarine": (96, 160, 152), "prismarine_bricks": (99, 156, 151),
+    "dark_prismarine": (52, 91, 75), "blackstone": (43, 38, 46),
+    "polished_blackstone_bricks": (48, 42, 50), "polished_blackstone": (53, 47, 55),
+    "snow_block": (245, 248, 250), "coarse_dirt": (122, 88, 60),
+    "stripped_oak_wood": (177, 145, 91), "dark_oak_wood": (60, 40, 20),
+    "smooth_quartz": (232, 226, 219), "chiseled_quartz_block": (232, 226, 219),
+    "sea_pickle": (110, 150, 90), "kelp_plant": (85, 130, 70), "kelp": (85, 130, 70),
+    "stone_brick_wall": (118, 118, 115), "iron_door": (190, 190, 190),
+    "emerald_block": (60, 200, 120), "lapis_block": (40, 80, 190),
+    "spruce_leaves": (47, 94, 58), "birch_leaves": (112, 152, 72),
 }
 
 EXTRA = {
@@ -61,6 +70,11 @@ EXTRA = {
     "composter": (140, 110, 70), "cauldron": (90, 90, 95), "cartography_table": (140, 115, 80),
     "chain_command_block": (140, 140, 220), "oak_trapdoor": (140, 110, 70),
     "red_banner": (161, 39, 34), "blue_banner": (53, 57, 157), "white_banner": (234, 236, 237),
+    "green_banner": (84, 109, 27), "prismarine_stairs": (96, 160, 152),
+    "quartz_stairs": (235, 229, 222), "quartz_pillar": (235, 229, 222),
+    "dark_oak_planks2": (66, 43, 20), "spruce_slab": (105, 78, 45),
+    "cobblestone_wall": (110, 110, 110), "brick_wall": (150, 97, 83),
+    "hay_block2": (196, 175, 45), "sea_lantern2": (180, 220, 210),
 }
 
 
@@ -83,25 +97,29 @@ FILL_RE = re.compile(r"^fill (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (\S
 SET_RE = re.compile(r"^setblock (-?\d+) (-?\d+) (-?\d+) (\S+)")
 
 
-def build_grid():
-    """(x,z) -> (y, color) верхнего блока."""
-    grid = {}
-    # порядок важен: берём его из step.mcfunction, как в игре
-    order = []
+STEP_RE = re.compile(r"execute in (evil:\w+) run function evil:build/(\S+)")
+
+
+def build_grids():
+    """→ {измерение: {(x,z): (y, color)}}."""
+    grids = {}
     step_path = os.path.join(BUILD, "step.mcfunction")
+    order = []
     if os.path.exists(step_path):
         with open(step_path, encoding="utf-8") as f:
             for line in f:
-                m = re.search(r"function evil:build/(\S+)", line)
-                if m and not m.group(1).startswith(("load_", "unload_", "finish")):
-                    order.append(m.group(1) + ".mcfunction")
+                m = STEP_RE.search(line)
+                if m:
+                    order.append((m.group(1), m.group(2) + ".mcfunction"))
     else:
-        order = sorted(os.listdir(BUILD))
+        order = [("evil:lucifenia", n) for n in sorted(os.listdir(BUILD))]
 
-    for fname in order:
-        if not os.path.exists(os.path.join(BUILD, fname)):
+    for dim, fname in order:
+        path = os.path.join(BUILD, fname)
+        if not os.path.exists(path):
             continue
-        with open(os.path.join(BUILD, fname), encoding="utf-8") as f:
+        grid = grids.setdefault(dim, {})
+        with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 m = FILL_RE.match(line)
@@ -123,7 +141,7 @@ def build_grid():
                 m = SET_RE.match(line)
                 if m:
                     x, y, z = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                    block = m.group(4).split("{")[0]
+                    block = m.group(4).split("{")[0].split("[")[0]
                     if block.startswith("minecraft:"):
                         block = block[len("minecraft:"):]
                     if block == "air":
@@ -131,7 +149,7 @@ def build_grid():
                     cur = grid.get((x, z))
                     if cur is None or y >= cur[0]:
                         grid[(x, z)] = (y, block_color(block))
-    return grid
+    return grids
 
 
 def write_png(path, w, h, rows):
@@ -187,16 +205,27 @@ def render(grid, x1, z1, x2, z2, scale=1):
 
 def main():
     os.makedirs(DOCS, exist_ok=True)
-    grid = build_grid()
-    print(f"колонок с блоками: {len(grid)}")
+    grids = build_grids()
+    for dim, g in grids.items():
+        print(f"{dim}: {len(g)} колонок")
+
+    luc = grids.get("evil:lucifenia", {})
+    elph = grids.get("evil:elphegort", {})
+    marl = grids.get("evil:marlon", {})
+
     views = [
-        ("map_preview.png", -352, -132, 520, 712, 1),
-        ("map_capital.png", -100, -108, 100, 150, 3),
-        ("map_elphegort.png", 235, -92, 470, 148, 3),
-        ("map_marlon.png", -130, 265, 130, 650, 2),
-        ("map_camp.png", -340, -70, -110, 150, 2),
+        ("map_preview.png", luc, -200, -175, 200, 515, 1),
+        ("map_kingdom.png", luc, -560, -600, 560, 740, 1),
+        ("map_castle.png", luc, -130, -160, 130, 60, 3),
+        ("map_city.png", luc, -130, 40, 130, 205, 3),
+        ("map_village.png", luc, -110, 200, 110, 350, 3),
+        ("map_port.png", luc, -150, 290, 150, 510, 2),
+        ("map_elphegort.png", elph, -200, -175, 200, 515, 1),
+        ("map_marlon.png", marl, -200, -175, 200, 515, 1),
     ]
-    for name, x1, z1, x2, z2, scale in views:
+    for name, grid, x1, z1, x2, z2, scale in views:
+        if not grid:
+            continue
         w, h, rows = render(grid, x1, z1, x2, z2, scale)
         write_png(os.path.join(DOCS, name), w, h, rows)
 
