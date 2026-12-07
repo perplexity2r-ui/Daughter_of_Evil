@@ -6,12 +6,14 @@
 **▶ Начать отсюда: [`map/README.md`](map/README.md)** — установка, управление, что внутри.
 
 ```
-map/StoryOfEvil/          готовый датапак (копируется в saves/<мир>/datapacks)
-dist/                     собранный zip того же датапака
+map/StoryOfEvil/          датапак (копируется в saves/<мир>/datapacks)
+dist/Story_of_Evil_1.16.5_world.zip      готовый мир: распаковать в saves/ и играть
+dist/Story_of_Evil_1.16.5_datapack.zip   тот же датапак архивом (для установки в свой мир)
 tools/gen_build.py        генератор построек (Python, без Minecraft)
 tools/gen_story.py        генератор загадок, мини-игр, анимаций и предметов
 tools/validate.py         проверка датапака: ссылки, JSON, блоки 1.16.5
-tools/build_zip.sh        сборка dist/
+tools/make_world.py       сборка готового мира (level.dat + датапак внутри)
+tools/build_zip.sh        сборка обоих архивов в dist/
 tools/render_map.py       рендер карты сверху (docs/map_*.png)
 docs/STORY.md             полный сценарий, раскадровка, координаты
 docs/MODS.md              моды/шейдеры/ресурспаки под 1.16.5
