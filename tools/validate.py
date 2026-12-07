@@ -48,6 +48,19 @@ KNOWN_BAD_SOUNDS = {
     "minecraft:block.sculk": "появился в 1.19",
 }
 
+# команды/подкоманды, появившиеся позже 1.16.5 — в игре они просто не выполнятся
+TOO_NEW = [
+    (r"execute (?:if|unless) dimension\b", "1.19.4"),
+    (r"execute (?:if|unless) loaded\b", "1.19.4"),
+    (r"execute (?:if|unless) biome\b", "1.19.3"),
+    (r"execute (?:if|unless) items\b", "1.21"),
+    (r"^item replace\b", "1.17"),
+    (r"^fillbiome\b", "1.19.4"),
+    (r"^place (?:feature|jigsaw|structure|template)\b", "1.19"),
+    (r"^(?:damage|ride|stopwatch)\b", "1.19.4+"),
+    (r"^attribute\b", "1.16 ✔ но проверь синтаксис 1.17+"),
+]
+
 errors = []
 warnings = []
 
@@ -133,6 +146,10 @@ def main():
                 if ord(ch) > 0xFFFF:
                     warnings.append(f"{where}: символ U+{ord(ch):X} вне BMP — в шрифте 1.16.5 его нет")
                     break
+
+            for pattern, why in TOO_NEW:
+                if re.match(pattern, line):
+                    errors.append(f"{where}: команда появилась в {why} — 1.16.5 не поймёт: {line[:90]}")
 
             for bad, why in KNOWN_BAD_BLOCKS.items():
                 if bad in line:

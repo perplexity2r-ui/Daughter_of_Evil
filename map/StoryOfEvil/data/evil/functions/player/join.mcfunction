@@ -12,3 +12,8 @@ title @s times 10 60 10
 title @s subtitle {"text":"идёт сборка королевств…","color":"gray","italic":true}
 title @s title {"text":"STORY OF EVIL","color":"dark_red","bold":true}
 tellraw @s [{"text":"[Story of Evil] ","color":"gold"},{"text":"Загружаем королевства…","color":"gray","italic":true}]
+# проверка, что измерения королевств вообще существуют (в 1.16.5 нет /execute if dimension)
+scoreboard players set #diml evil.tmp 0
+execute store success score #diml evil.tmp run execute in evil:lucifenia run time query daytime
+execute if score #diml evil.tmp matches 1 run tellraw @s [{"text":"[Story of Evil] ","color":"gold"},{"text":"измерения королевств на месте, строю (~10 сек)","color":"green"}]
+execute unless score #diml evil.tmp matches 1 run tellraw @s [{"text":"[Story of Evil] ","color":"gold"},{"text":"ОШИБКА: измерения evil:* не созданы. Нужен клиент ровно 1.16.5 и датапак в этом мире — см. /function evil:debug/check","color":"red"}]
