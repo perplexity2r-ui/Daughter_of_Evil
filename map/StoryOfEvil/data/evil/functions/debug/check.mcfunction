@@ -1,0 +1,10 @@
+# диагностика: загрузился ли датапак, есть ли измерения, собрался ли мир
+tellraw @s [{"text":"[Story of Evil] ","color":"gold"},{"text":"датапак загружен и работает.","color":"green"}]
+tellraw @s [{"text":"  этап: ","color":"gray"},{"score":{"name":"@s","objective":"evil.stage"},"color":"yellow"},{"text":"   сборка мира: ","color":"gray"},{"score":{"name":"#built","objective":"evil.tmp"},"color":"yellow"},{"text":" (1 = готово)","color":"dark_gray"}]
+execute if dimension evil:lucifenia run tellraw @s [{"text":"  ✓ ","color":"green"},{"text":"evil:lucifenia","color":"white"}]
+execute unless dimension evil:lucifenia run tellraw @s [{"text":"  ✗ ","color":"red"},{"text":"evil:lucifenia НЕ создано — проверь версию игры (нужна 1.16.5)","color":"red"}]
+execute if dimension evil:elphegort run tellraw @s [{"text":"  ✓ ","color":"green"},{"text":"evil:elphegort","color":"white"}]
+execute unless dimension evil:elphegort run tellraw @s [{"text":"  ✗ ","color":"red"},{"text":"evil:elphegort НЕ создано","color":"red"}]
+execute if dimension evil:marlon run tellraw @s [{"text":"  ✓ ","color":"green"},{"text":"evil:marlon","color":"white"}]
+execute unless dimension evil:marlon run tellraw @s [{"text":"  ✗ ","color":"red"},{"text":"evil:marlon НЕ создано","color":"red"}]
+tellraw @s [{"text":"  если сборка стоит на 0: ","color":"gray"},{"text":"/function evil:debug/rebuild","color":"yellow","clickEvent":{"action":"run_command","value":"function evil:debug/rebuild"}}]
