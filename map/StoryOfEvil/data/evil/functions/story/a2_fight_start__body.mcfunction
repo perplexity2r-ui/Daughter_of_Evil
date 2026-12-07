@@ -7,3 +7,5 @@ playsound minecraft:entity.ravager.roar master @s ~ ~ ~ 1 1.2
 scoreboard players set @s evil.wave 0
 scoreboard players set @s evil.stage 5
 tag @s remove evil_p
+
+time set 4600

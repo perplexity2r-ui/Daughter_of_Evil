@@ -12,3 +12,9 @@ tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Ты узнаёшь её с�
 playsound minecraft:entity.villager.ambient master @s ~ ~ ~ 0.6 1.3
 scoreboard players set @s evil.stage 4
 tag @s remove evil_p
+
+# атмосфера: зелёный полдень
+time set 3800
+weather clear
+particle minecraft:end_rod ~ ~6 ~ 14 5 14 0.02 80
+particle minecraft:composter ~ ~1 ~ 10 1 10 0.02 40

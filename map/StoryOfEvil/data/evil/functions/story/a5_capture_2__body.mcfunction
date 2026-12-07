@@ -9,6 +9,7 @@ tellraw @s [{"text":"▍","color":"aqua"},{"text":"Аллен","color":"aqua","b
 tag @s add evil_twist
 tag @s remove cam
 gamemode adventure @s
+effect give @s minecraft:blindness 1 0 true
 execute in evil:lucifenia run tp @s 0 8 -4 180 0
 scoreboard players set @s evil.stage 11
 tag @s remove evil_p

@@ -9,3 +9,6 @@ playsound minecraft:entity.ravager.roar master @s ~ ~ ~ 1 1
 scoreboard players set @s evil.wave 0
 tag @s add evil_siege
 tag @s remove evil_p
+
+weather rain 600
+particle minecraft:large_smoke ~ ~2 ~ 10 2 10 0.02 40

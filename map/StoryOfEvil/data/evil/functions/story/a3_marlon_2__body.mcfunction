@@ -6,6 +6,7 @@ tellraw @s [{"text":"▍","color":"blue"},{"text":"Кайл","color":"blue","bol
 function evil:items/letter
 tellraw @s [{"text":"","color":"white"}]
 tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Он уходит на корабле. А на западе, в красных скалах, уже точат мечи.","color":"gray","italic":true}]
+effect give @s minecraft:blindness 1 0 true
 execute in evil:lucifenia run tp @s -235 5 40 90 0
 scoreboard players set @s evil.stage 8
 tag @s remove evil_p

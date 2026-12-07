@@ -7,3 +7,7 @@ title @s subtitle {"text":"Люцифения, год 500-й","color":"gray","it
 title @s title {"text":"ДАВНЫМ-ДАВНО…","color":"dark_red","bold":true}
 playsound minecraft:block.bell.use master @s ~ ~ ~ 2 0.7
 execute in evil:lucifenia run function evil:cam/p1
+
+# атмосфера: сумерки над королевством
+time set 13000
+weather clear

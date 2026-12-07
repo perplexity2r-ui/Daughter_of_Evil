@@ -8,6 +8,7 @@ tellraw @s [{"text":"","color":"white"}]
 tellraw @s [{"text":"◈ ","color":"gray"},{"text":"...","color":"gray"}]
 tag @s remove cam
 gamemode adventure @s
+effect give @s minecraft:blindness 1 0 true
 execute in evil:lucifenia run tp @s 0 5 305 0 0
 scoreboard players set @s evil.stage 12
 tag @s remove evil_p

@@ -8,7 +8,8 @@ function evil:items/blade
 tellraw @s [{"text":"▍","color":"aqua"},{"text":"Аллен","color":"aqua","bold":true},{"text":" — Возьмите мой клинок. И… возвращайтесь живым.","color":"white"}]
 tellraw @s [{"text":"","color":"white"}]
 tellraw @s [{"text":"◈ ","color":"gray"},{"text":"Дорога на восток. Эльфегорт — страна зелени.","color":"gray","italic":true}]
-execute in evil:lucifenia run tp @s 300 5 40 -90 0
+effect give @s minecraft:blindness 1 0 true
+execute in evil:lucifenia run tp @s 300 5 58 -90 0
 scoreboard players set @s evil.stage 3
 tag @s remove evil_p
 title @s times 10 50 10
