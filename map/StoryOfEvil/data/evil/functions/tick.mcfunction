@@ -8,6 +8,7 @@
 
 # 1. сборка мира (пока #built != 1)
 execute if score #built evil.tmp matches 0 run function evil:build/step
+execute if score #built evil.tmp matches 0 run title @a actionbar [{"text":"сборка королевств: ","color":"gray"},{"score":{"name":"#bstep","objective":"evil.tmp"},"color":"yellow"},{"text":" / 192","color":"dark_gray"}]
 execute as @a[tag=evil_wait] at @s if score #built evil.tmp matches 1 run function evil:player/enter
 
 # 2. новый игрок
