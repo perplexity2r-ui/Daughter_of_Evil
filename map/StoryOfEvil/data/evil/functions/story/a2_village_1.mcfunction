@@ -1,0 +1,10 @@
+tag @s add evil_p
+tellraw @s [{"text":"","color":"white"}]
+tellraw @s [{"text":"▍","color":"green"},{"text":"Микаэла","color":"green","bold":true},{"text":" — Говорят, в Люцифении принцесса приказала казнить пекаря за сухой хлеб.","color":"white"}]
+tellraw @s [{"text":"▍","color":"green"},{"text":"Микаэла","color":"green","bold":true},{"text":" — А ещё говорят, будто она красивая. Красивые люди редко бывают злыми.","color":"white"}]
+tellraw @s [{"text":"▍","color":"white"},{"text":"Клэрит","color":"white","bold":true},{"text":" — Красивые люди злыми бывают чаще всех. Просто им больше прощают.","color":"white"}]
+tellraw @s [{"text":"","color":"white"}]
+tellraw @s [{"text":"◈ ","color":"gray"},{"text":"На горизонте — пыль. Это не торговый обоз.","color":"gray","italic":true}]
+tellraw @s [{"text":"","color":"white"}]
+tellraw @s [{"text":"  ▸ ","color":"dark_gray"},{"text":"Сказать Микаэле правду: «Беги. За тобой идут»","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"function evil:story/a2_warn"},"hoverEvent":{"action":"show_text","contents":{"text":"Приказ можно не исполнить.","color":"gray"}}}]
+tellraw @s [{"text":"  ▸ ","color":"dark_gray"},{"text":"Промолчать и дождаться егерей","color":"red","bold":true,"clickEvent":{"action":"run_command","value":"function evil:story/a2_silent"},"hoverEvent":{"action":"show_text","contents":{"text":"Ты пришёл сюда не спорить с приказом.","color":"gray"}}}]

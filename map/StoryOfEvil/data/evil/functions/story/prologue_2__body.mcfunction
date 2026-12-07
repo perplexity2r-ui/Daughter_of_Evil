@@ -1,0 +1,5 @@
+tellraw @s [{"text":"","color":"white"}]
+tellraw @s [{"text":"◈ ","color":"gray"},{"text":"В королевстве, где золото ценили дороже хлеба,","color":"gray","italic":true}]
+tellraw @s [{"text":"  ","color":"gray"},{"text":"а слово принцессы — дороже жизни,","color":"gray","italic":true}]
+tellraw @s [{"text":"  ","color":"gray"},{"text":"на троне сидела девочка четырнадцати лет.","color":"gray","italic":true}]
+tellraw @s [{"text":"","color":"white"}]

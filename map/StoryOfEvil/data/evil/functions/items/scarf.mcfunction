@@ -1,0 +1,2 @@
+# «Красный шарф» — знак революции (броня)
+give @s minecraft:leather_chestplate{CustomModelData:104,display:{Name:'{"text":"Красный шарф","color":"red","italic":false}',Lore:['{"text":"Ткань Красной зари. Пахнет дымом и надеждой.","color":"gray","italic":true}','{"text":"Защита II · не ломается","color":"dark_red","italic":true}'],color:10092544},Unbreakable:1b,Enchantments:[{id:"minecraft:protection",lvl:2s}]}

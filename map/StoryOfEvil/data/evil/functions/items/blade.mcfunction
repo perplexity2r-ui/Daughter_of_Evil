@@ -1,0 +1,2 @@
+# «Клинок Аллена» — оружие игрока
+give @s minecraft:iron_sword{CustomModelData:101,display:{Name:'{"text":"Клинок Аллена","color":"aqua","italic":false}',Lore:['{"text":"Клинок, служивший двум господам.","color":"gray","italic":true}','{"text":"Острота V · не ломается · +3 урона","color":"dark_aqua","italic":true}']},Unbreakable:1b,Enchantments:[{id:"minecraft:sharpness",lvl:5s}],AttributeModifiers:[{Slot:"mainhand",AttributeName:"generic.attack_damage",Name:"evil.blade",Amount:3.0d,Operation:0,UUID:[I;1,7,3,1]}]}
