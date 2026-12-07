@@ -1,2 +1,2 @@
 # Автогенерация: tools/gen_build.py -> build/unload_south.mcfunction
-forceload remove -80 112 79 303
+forceload remove -128 144 127 271

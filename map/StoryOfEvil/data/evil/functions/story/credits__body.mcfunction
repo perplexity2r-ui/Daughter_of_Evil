@@ -3,7 +3,7 @@ tellraw @s [{"text":"═══════════════════�
 tellraw @s [{"text":"  ДОЧЬ ЗЛА","color":"dark_red","bold":true}]
 tellraw @s [{"text":"  сюжетная карта по песне mothy","color":"gray","italic":true}]
 tellraw @s [{"text":"════════════════════════","color":"dark_gray"}]
-tellraw @s [{"text":"Сценарий и постройки: ","color":"gray"},{"text":"Story of Evil map (v1.1)","color":"white"}]
+tellraw @s [{"text":"Сценарий и постройки: ","color":"gray"},{"text":"Story of Evil map (v1.2)","color":"white"}]
 tellraw @s [{"text":"Оригинал: ","color":"gray"},{"text":"「悪ノ娘」, mothy (悪ノP), 2008","color":"gold"}]
 tellraw @s [{"text":"Evillious Chronicles · Story of Evil","color":"gray","italic":true}]
 tellraw @s [{"text":"════════════════════════","color":"dark_gray"}]

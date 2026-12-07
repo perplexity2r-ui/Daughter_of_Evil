@@ -1,56 +1,30 @@
 # Автогенерация: tools/gen_build.py -> build/marlon_ships.mcfunction
-fill -38 5 340 -26 7 342 minecraft:dark_oak_planks hollow
-fill -37 6 341 -27 7 341 minecraft:air
-fill -38 5 343 -26 7 345 minecraft:dark_oak_planks hollow
-fill -37 6 344 -27 7 344 minecraft:air
-fill -37 5 346 -27 7 348 minecraft:dark_oak_planks hollow
-fill -36 6 347 -28 7 347 minecraft:air
-fill -37 5 349 -27 7 351 minecraft:dark_oak_planks hollow
-fill -36 6 350 -28 7 350 minecraft:air
-fill -36 5 352 -28 7 354 minecraft:dark_oak_planks hollow
-fill -35 6 353 -29 7 353 minecraft:air
-fill -35 5 355 -29 7 357 minecraft:dark_oak_planks hollow
-fill -34 6 356 -30 7 356 minecraft:air
-fill -34 5 358 -30 7 360 minecraft:dark_oak_planks hollow
-fill -33 6 359 -31 7 359 minecraft:air
-fill -33 5 361 -31 7 363 minecraft:dark_oak_planks hollow
-fill -32 6 362 -32 7 362 minecraft:air
-fill -37 8 342 -27 8 360 minecraft:spruce_planks
-fill -32 8 348 -32 23 348 minecraft:oak_log
-fill -32 8 357 -32 19 357 minecraft:oak_log
-fill -36 14 348 -28 20 348 minecraft:blue_wool
-fill -35 12 357 -29 16 357 minecraft:blue_wool
-setblock -32 24 348 minecraft:blue_banner
-setblock -36 9 344 minecraft:lantern
-setblock -28 9 344 minecraft:lantern
-setblock -36 9 358 minecraft:lantern
-setblock -28 9 358 minecraft:lantern
-fill 28 5 348 40 7 350 minecraft:dark_oak_planks hollow
-fill 29 6 349 39 7 349 minecraft:air
-fill 28 5 351 40 7 353 minecraft:dark_oak_planks hollow
-fill 29 6 352 39 7 352 minecraft:air
-fill 29 5 354 39 7 356 minecraft:dark_oak_planks hollow
-fill 30 6 355 38 7 355 minecraft:air
-fill 29 5 357 39 7 359 minecraft:dark_oak_planks hollow
-fill 30 6 358 38 7 358 minecraft:air
-fill 30 5 360 38 7 362 minecraft:dark_oak_planks hollow
-fill 31 6 361 37 7 361 minecraft:air
-fill 31 5 363 37 7 365 minecraft:dark_oak_planks hollow
-fill 32 6 364 36 7 364 minecraft:air
-fill 32 5 366 36 7 368 minecraft:dark_oak_planks hollow
-fill 33 6 367 35 7 367 minecraft:air
-fill 33 5 369 35 7 371 minecraft:dark_oak_planks hollow
-fill 34 6 370 34 7 370 minecraft:air
-fill 29 8 350 39 8 368 minecraft:spruce_planks
-fill 34 8 356 34 23 356 minecraft:oak_log
-fill 34 8 365 34 19 365 minecraft:oak_log
-fill 30 14 356 38 20 356 minecraft:white_wool
-fill 31 12 365 37 16 365 minecraft:white_wool
-setblock 34 24 356 minecraft:blue_banner
-setblock 30 9 352 minecraft:lantern
-setblock 38 9 352 minecraft:lantern
-setblock 30 9 366 minecraft:lantern
-setblock 38 9 366 minecraft:lantern
+fill -34 5 354 -22 7 356 minecraft:dark_oak_planks hollow
+fill -33 6 355 -23 7 355 minecraft:air
+fill -34 5 357 -22 7 359 minecraft:dark_oak_planks hollow
+fill -33 6 358 -23 7 358 minecraft:air
+fill -33 5 360 -23 7 362 minecraft:dark_oak_planks hollow
+fill -32 6 361 -24 7 361 minecraft:air
+fill -33 5 363 -23 7 365 minecraft:dark_oak_planks hollow
+fill -32 6 364 -24 7 364 minecraft:air
+fill -32 5 366 -24 7 368 minecraft:dark_oak_planks hollow
+fill -31 6 367 -25 7 367 minecraft:air
+fill -31 5 369 -25 7 371 minecraft:dark_oak_planks hollow
+fill -30 6 370 -26 7 370 minecraft:air
+fill -30 5 372 -26 7 374 minecraft:dark_oak_planks hollow
+fill -29 6 373 -27 7 373 minecraft:air
+fill -29 5 375 -27 7 377 minecraft:dark_oak_planks hollow
+fill -28 6 376 -28 7 376 minecraft:air
+fill -33 8 356 -23 8 374 minecraft:spruce_planks
+fill -28 8 362 -28 23 362 minecraft:oak_log
+fill -28 8 371 -28 19 371 minecraft:oak_log
+fill -32 14 362 -24 20 362 minecraft:blue_wool
+fill -31 12 371 -25 16 371 minecraft:blue_wool
+setblock -28 24 362 minecraft:blue_banner
+setblock -32 9 358 minecraft:lantern
+setblock -24 9 358 minecraft:lantern
+setblock -32 9 372 minecraft:lantern
+setblock -24 9 372 minecraft:lantern
 fill -6 5 360 6 7 362 minecraft:dark_oak_planks hollow
 fill -5 6 361 5 7 361 minecraft:air
 fill -6 5 363 6 7 365 minecraft:dark_oak_planks hollow
@@ -70,68 +44,123 @@ fill 0 6 382 0 7 382 minecraft:air
 fill -5 8 362 5 8 380 minecraft:spruce_planks
 fill 0 8 368 0 23 368 minecraft:oak_log
 fill 0 8 377 0 19 377 minecraft:oak_log
-fill -4 14 368 4 20 368 minecraft:red_wool
-fill -3 12 377 3 16 377 minecraft:red_wool
+fill -4 14 368 4 20 368 minecraft:white_wool
+fill -3 12 377 3 16 377 minecraft:white_wool
 setblock 0 24 368 minecraft:blue_banner
 setblock -4 9 364 minecraft:lantern
 setblock 4 9 364 minecraft:lantern
 setblock -4 9 378 minecraft:lantern
 setblock 4 9 378 minecraft:lantern
-fill 64 5 376 76 7 378 minecraft:dark_oak_planks hollow
-fill 65 6 377 75 7 377 minecraft:air
-fill 64 5 379 76 7 381 minecraft:dark_oak_planks hollow
-fill 65 6 380 75 7 380 minecraft:air
-fill 65 5 382 75 7 384 minecraft:dark_oak_planks hollow
-fill 66 6 383 74 7 383 minecraft:air
-fill 65 5 385 75 7 387 minecraft:dark_oak_planks hollow
-fill 66 6 386 74 7 386 minecraft:air
-fill 66 5 388 74 7 390 minecraft:dark_oak_planks hollow
-fill 67 6 389 73 7 389 minecraft:air
-fill 67 5 391 73 7 393 minecraft:dark_oak_planks hollow
-fill 68 6 392 72 7 392 minecraft:air
-fill 68 5 394 72 7 396 minecraft:dark_oak_planks hollow
-fill 69 6 395 71 7 395 minecraft:air
-fill 69 5 397 71 7 399 minecraft:dark_oak_planks hollow
-fill 70 6 398 70 7 398 minecraft:air
-fill 65 8 378 75 8 396 minecraft:spruce_planks
-fill 70 8 384 70 23 384 minecraft:oak_log
-fill 70 8 393 70 19 393 minecraft:oak_log
-fill 66 14 384 74 20 384 minecraft:cyan_wool
-fill 67 12 393 73 16 393 minecraft:cyan_wool
-setblock 70 24 384 minecraft:blue_banner
-setblock 66 9 380 minecraft:lantern
-setblock 74 9 380 minecraft:lantern
-setblock 66 9 394 minecraft:lantern
-setblock 74 9 394 minecraft:lantern
-fill -74 5 406 -62 7 408 minecraft:dark_oak_planks hollow
-fill -73 6 407 -63 7 407 minecraft:air
-fill -74 5 409 -62 7 411 minecraft:dark_oak_planks hollow
-fill -73 6 410 -63 7 410 minecraft:air
-fill -73 5 412 -63 7 414 minecraft:dark_oak_planks hollow
-fill -72 6 413 -64 7 413 minecraft:air
-fill -73 5 415 -63 7 417 minecraft:dark_oak_planks hollow
-fill -72 6 416 -64 7 416 minecraft:air
-fill -72 5 418 -64 7 420 minecraft:dark_oak_planks hollow
-fill -71 6 419 -65 7 419 minecraft:air
-fill -71 5 421 -65 7 423 minecraft:dark_oak_planks hollow
-fill -70 6 422 -66 7 422 minecraft:air
-fill -70 5 424 -66 7 426 minecraft:dark_oak_planks hollow
-fill -69 6 425 -67 7 425 minecraft:air
-fill -69 5 427 -67 7 429 minecraft:dark_oak_planks hollow
-fill -68 6 428 -68 7 428 minecraft:air
-fill -73 8 408 -63 8 426 minecraft:spruce_planks
-fill -68 8 414 -68 23 414 minecraft:oak_log
-fill -68 8 423 -68 19 423 minecraft:oak_log
-fill -72 14 414 -64 20 414 minecraft:red_wool
-fill -71 12 423 -65 16 423 minecraft:red_wool
-setblock -68 24 414 minecraft:blue_banner
-setblock -72 9 410 minecraft:lantern
-setblock -64 9 410 minecraft:lantern
-setblock -72 9 424 minecraft:lantern
-setblock -64 9 424 minecraft:lantern
-fill -10 5 330 -8 5 332 minecraft:oak_planks
-fill -9 5 330 -9 6 331 minecraft:oak_planks
-setblock -9 7 331 minecraft:oak_fence
-fill 8 5 334 10 5 336 minecraft:oak_planks
-fill 9 5 334 9 6 335 minecraft:oak_planks
-setblock 9 7 335 minecraft:oak_fence
+fill 22 5 356 34 7 358 minecraft:dark_oak_planks hollow
+fill 23 6 357 33 7 357 minecraft:air
+fill 22 5 359 34 7 361 minecraft:dark_oak_planks hollow
+fill 23 6 360 33 7 360 minecraft:air
+fill 23 5 362 33 7 364 minecraft:dark_oak_planks hollow
+fill 24 6 363 32 7 363 minecraft:air
+fill 23 5 365 33 7 367 minecraft:dark_oak_planks hollow
+fill 24 6 366 32 7 366 minecraft:air
+fill 24 5 368 32 7 370 minecraft:dark_oak_planks hollow
+fill 25 6 369 31 7 369 minecraft:air
+fill 25 5 371 31 7 373 minecraft:dark_oak_planks hollow
+fill 26 6 372 30 7 372 minecraft:air
+fill 26 5 374 30 7 376 minecraft:dark_oak_planks hollow
+fill 27 6 375 29 7 375 minecraft:air
+fill 27 5 377 29 7 379 minecraft:dark_oak_planks hollow
+fill 28 6 378 28 7 378 minecraft:air
+fill 23 8 358 33 8 376 minecraft:spruce_planks
+fill 28 8 364 28 23 364 minecraft:oak_log
+fill 28 8 373 28 19 373 minecraft:oak_log
+fill 24 14 364 32 20 364 minecraft:red_wool
+fill 25 12 373 31 16 373 minecraft:red_wool
+setblock 28 24 364 minecraft:blue_banner
+setblock 24 9 360 minecraft:lantern
+setblock 32 9 360 minecraft:lantern
+setblock 24 9 374 minecraft:lantern
+setblock 32 9 374 minecraft:lantern
+fill 90 5 380 102 7 382 minecraft:dark_oak_planks hollow
+fill 91 6 381 101 7 381 minecraft:air
+fill 90 5 383 102 7 385 minecraft:dark_oak_planks hollow
+fill 91 6 384 101 7 384 minecraft:air
+fill 91 5 386 101 7 388 minecraft:dark_oak_planks hollow
+fill 92 6 387 100 7 387 minecraft:air
+fill 91 5 389 101 7 391 minecraft:dark_oak_planks hollow
+fill 92 6 390 100 7 390 minecraft:air
+fill 92 5 392 100 7 394 minecraft:dark_oak_planks hollow
+fill 93 6 393 99 7 393 minecraft:air
+fill 93 5 395 99 7 397 minecraft:dark_oak_planks hollow
+fill 94 6 396 98 7 396 minecraft:air
+fill 94 5 398 98 7 400 minecraft:dark_oak_planks hollow
+fill 95 6 399 97 7 399 minecraft:air
+fill 95 5 401 97 7 403 minecraft:dark_oak_planks hollow
+fill 96 6 402 96 7 402 minecraft:air
+fill 91 8 382 101 8 400 minecraft:spruce_planks
+fill 96 8 388 96 23 388 minecraft:oak_log
+fill 96 8 397 96 19 397 minecraft:oak_log
+fill 92 14 388 100 20 388 minecraft:cyan_wool
+fill 93 12 397 99 16 397 minecraft:cyan_wool
+setblock 96 24 388 minecraft:blue_banner
+setblock 92 9 384 minecraft:lantern
+setblock 100 9 384 minecraft:lantern
+setblock 92 9 398 minecraft:lantern
+setblock 100 9 398 minecraft:lantern
+fill -108 5 408 -96 7 410 minecraft:dark_oak_planks hollow
+fill -107 6 409 -97 7 409 minecraft:air
+fill -108 5 411 -96 7 413 minecraft:dark_oak_planks hollow
+fill -107 6 412 -97 7 412 minecraft:air
+fill -107 5 414 -97 7 416 minecraft:dark_oak_planks hollow
+fill -106 6 415 -98 7 415 minecraft:air
+fill -107 5 417 -97 7 419 minecraft:dark_oak_planks hollow
+fill -106 6 418 -98 7 418 minecraft:air
+fill -106 5 420 -98 7 422 minecraft:dark_oak_planks hollow
+fill -105 6 421 -99 7 421 minecraft:air
+fill -105 5 423 -99 7 425 minecraft:dark_oak_planks hollow
+fill -104 6 424 -100 7 424 minecraft:air
+fill -104 5 426 -100 7 428 minecraft:dark_oak_planks hollow
+fill -103 6 427 -101 7 427 minecraft:air
+fill -103 5 429 -101 7 431 minecraft:dark_oak_planks hollow
+fill -102 6 430 -102 7 430 minecraft:air
+fill -107 8 410 -97 8 428 minecraft:spruce_planks
+fill -102 8 416 -102 23 416 minecraft:oak_log
+fill -102 8 425 -102 19 425 minecraft:oak_log
+fill -106 14 416 -98 20 416 minecraft:red_wool
+fill -105 12 425 -99 16 425 minecraft:red_wool
+setblock -102 24 416 minecraft:blue_banner
+setblock -106 9 412 minecraft:lantern
+setblock -98 9 412 minecraft:lantern
+setblock -106 9 426 minecraft:lantern
+setblock -98 9 426 minecraft:lantern
+fill 12 5 458 24 7 460 minecraft:dark_oak_planks hollow
+fill 13 6 459 23 7 459 minecraft:air
+fill 12 5 461 24 7 463 minecraft:dark_oak_planks hollow
+fill 13 6 462 23 7 462 minecraft:air
+fill 13 5 464 23 7 466 minecraft:dark_oak_planks hollow
+fill 14 6 465 22 7 465 minecraft:air
+fill 13 5 467 23 7 469 minecraft:dark_oak_planks hollow
+fill 14 6 468 22 7 468 minecraft:air
+fill 14 5 470 22 7 472 minecraft:dark_oak_planks hollow
+fill 15 6 471 21 7 471 minecraft:air
+fill 15 5 473 21 7 475 minecraft:dark_oak_planks hollow
+fill 16 6 474 20 7 474 minecraft:air
+fill 16 5 476 20 7 478 minecraft:dark_oak_planks hollow
+fill 17 6 477 19 7 477 minecraft:air
+fill 17 5 479 19 7 481 minecraft:dark_oak_planks hollow
+fill 18 6 480 18 7 480 minecraft:air
+fill 13 8 460 23 8 478 minecraft:spruce_planks
+fill 18 8 466 18 23 466 minecraft:oak_log
+fill 18 8 475 18 19 475 minecraft:oak_log
+fill 14 14 466 22 20 466 minecraft:white_wool
+fill 15 12 475 21 16 475 minecraft:white_wool
+setblock 18 24 466 minecraft:blue_banner
+setblock 14 9 462 minecraft:lantern
+setblock 22 9 462 minecraft:lantern
+setblock 14 9 476 minecraft:lantern
+setblock 22 9 476 minecraft:lantern
+fill -10 5 340 -8 5 342 minecraft:oak_planks
+fill -9 5 340 -9 6 341 minecraft:oak_planks
+setblock -9 7 341 minecraft:oak_fence
+fill 8 5 344 10 5 346 minecraft:oak_planks
+fill 9 5 344 9 6 345 minecraft:oak_planks
+setblock 9 7 345 minecraft:oak_fence
+fill 36 5 342 38 5 344 minecraft:oak_planks
+fill 37 5 342 37 6 343 minecraft:oak_planks
+setblock 37 7 343 minecraft:oak_fence

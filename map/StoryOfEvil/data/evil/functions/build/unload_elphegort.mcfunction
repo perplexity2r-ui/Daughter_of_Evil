@@ -1,3 +1,3 @@
 # Автогенерация: tools/gen_build.py -> build/unload_elphegort.mcfunction
-forceload remove 176 -80 447 159
-forceload remove 448 -80 479 159
+forceload remove 128 -96 351 191
+forceload remove 352 -96 511 191

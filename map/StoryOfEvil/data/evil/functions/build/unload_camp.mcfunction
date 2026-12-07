@@ -1,2 +1,2 @@
 # Автогенерация: tools/gen_build.py -> build/unload_camp.mcfunction
-forceload remove -336 -48 -177 95
+forceload remove -352 -80 -209 143

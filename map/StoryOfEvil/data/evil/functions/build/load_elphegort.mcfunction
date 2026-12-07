@@ -1,3 +1,3 @@
 # Автогенерация: tools/gen_build.py -> build/load_elphegort.mcfunction
-forceload add 176 -80 447 159
-forceload add 448 -80 479 159
+forceload add 128 -96 351 191
+forceload add 352 -96 511 191

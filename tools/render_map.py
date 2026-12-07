@@ -190,10 +190,11 @@ def main():
     grid = build_grid()
     print(f"колонок с блоками: {len(grid)}")
     views = [
-        ("map_preview.png", -250, -80, 400, 520, 1),
-        ("map_capital.png", -70, -62, 70, 112, 3),
-        ("map_elphegort.png", 250, -60, 420, 140, 3),
-        ("map_marlon.png", -80, 270, 100, 480, 2),
+        ("map_preview.png", -352, -132, 520, 712, 1),
+        ("map_capital.png", -100, -108, 100, 150, 3),
+        ("map_elphegort.png", 235, -92, 470, 148, 3),
+        ("map_marlon.png", -130, 265, 130, 650, 2),
+        ("map_camp.png", -340, -70, -110, 150, 2),
     ]
     for name, x1, z1, x2, z2, scale in views:
         w, h, rows = render(grid, x1, z1, x2, z2, scale)

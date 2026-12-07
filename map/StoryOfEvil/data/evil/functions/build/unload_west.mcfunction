@@ -1,2 +1,2 @@
 # Автогенерация: tools/gen_build.py -> build/unload_west.mcfunction
-forceload remove -272 0 -49 111
+forceload remove -224 0 -113 143
