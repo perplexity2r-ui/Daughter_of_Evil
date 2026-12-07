@@ -178,6 +178,59 @@ def main():
     for obj in sorted(used - defined):
         errors.append(f"объектив {obj} используется, но не создан в init.mcfunction")
 
+    # ── измерения: схема 1.16.5 (min_y/height — 1.17+, monster_spawn_* — 1.19+) ──
+    dt_dir = os.path.join(PACK, "evil", "dimension_type")
+    dim_dir = os.path.join(PACK, "evil", "dimension")
+    REQUIRED = {"ultrawarm", "natural", "coordinate_scale", "has_skylight", "has_ceiling",
+                "ambient_light", "piglin_safe", "bed_works", "respawn_anchor_works",
+                "has_raids", "logical_height", "infiniburn", "effects"}
+    ALLOWED = REQUIRED | {"fixed_time"}
+    LATER = {"min_y": "1.17", "height": "1.17",
+             "monster_spawn_light_level": "1.19", "monster_spawn_block_light_limit": "1.19",
+             "skybox": "1.21", "attributes": "1.21"}
+    types = set()
+    for path in sorted(glob.glob(os.path.join(dt_dir, "*.json"))):
+        rel = os.path.relpath(path, PACK)
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError as e:
+            errors.append(f"{rel}: битый JSON ({e.msg})")
+            continue
+        types.add("evil:" + os.path.basename(path)[:-5])
+        for k, ver in LATER.items():
+            if k in data:
+                errors.append(f"{rel}: поле {k} появилось в {ver} — 1.16.5 его не поймёт")
+        for k in sorted(REQUIRED - set(data)):
+            errors.append(f"{rel}: нет обязательного поля {k}")
+        for k in sorted(set(data) - ALLOWED - set(LATER)):
+            warnings.append(f"{rel}: неизвестное поле {k}")
+        lh = data.get("logical_height")
+        if isinstance(lh, int) and not 0 <= lh <= 256:
+            errors.append(f"{rel}: logical_height={lh}, для 1.16.5 допустимо 0…256")
+    for path in sorted(glob.glob(os.path.join(dim_dir, "*.json"))):
+        rel = os.path.relpath(path, PACK)
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError as e:
+            errors.append(f"{rel}: битый JSON ({e.msg})")
+            continue
+        if data.get("type") not in types:
+            errors.append(f"{rel}: type={data.get('type')} не описан в dimension_type/")
+        gen = data.get("generator", {})
+        if "type" not in gen:
+            errors.append(f"{rel}: у generator нет поля type")
+        elif gen["type"] == "minecraft:flat":
+            st = gen.get("settings", {})
+            for k in ("layers", "biome", "structure_overrides"):
+                if k not in st:
+                    errors.append(f"{rel}: плоский генератор без поля settings.{k} (нужно в 1.16.2+)")
+        elif gen["type"] == "minecraft:noise":
+            for k in ("settings", "biome_source"):
+                if k not in gen:
+                    errors.append(f"{rel}: шумовой генератор без поля {k}")
+
     # pack.mcmeta
     meta = os.path.join(ROOT, "map", "storyofevil_placeholder")
     with open(os.path.join(ROOT, "map", "StoryOfEvil", "pack.mcmeta"), encoding="utf-8") as f:

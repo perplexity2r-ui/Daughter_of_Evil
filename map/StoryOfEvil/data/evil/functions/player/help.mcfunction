@@ -6,5 +6,6 @@ tellraw @s [{"text":"• ","color":"gray"},{"text":"Варианты ответ�
 tellraw @s [{"text":"• ","color":"gray"},{"text":"Если застрял: ","color":"white"},{"text":"/function evil:player/return","color":"yellow","clickEvent":{"action":"run_command","value":"function evil:player/return"}}]
 tellraw @s [{"text":"• ","color":"gray"},{"text":"Пропустить диалог нельзя — это карта-история.","color":"white"}]
 tellraw @s [{"text":"• ","color":"gray"},{"text":"Мини-игры (тир, колокольчики, загадки): ","color":"white"},{"text":"/function evil:mg/menu","color":"yellow","clickEvent":{"action":"run_command","value":"function evil:mg/menu"}}]
+tellraw @s [{"text":"• ","color":"gray"},{"text":"Если что-то не строится или не идёт: ","color":"white"},{"text":"/function evil:debug/check","color":"yellow","clickEvent":{"action":"run_command","value":"function evil:debug/check"}}]
 tellraw @s [{"text":"════ ЭТАП: ","color":"gold","bold":true},{"score":{"name":"@s","objective":"evil.stage"},"color":"yellow","bold":true},{"text":" ════","color":"gold","bold":true}]
 scoreboard players enable @s evil.help

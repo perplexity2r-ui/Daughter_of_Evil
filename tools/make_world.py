@@ -230,6 +230,8 @@ def level_dat_bytes():
         "generatorName": STR("flat"),
         "generatorSettings": STR(FLAT_SETTINGS),
         "wasModded": B(0),
+        # флаги фич 1.16.2+: без них часть ванильных блоков может считаться выключенной
+        "enabled_features": LIST([STR("minecraft:vanilla")]),
         "GameRules": COMP({k: STR(v) for k, v in GAMERULES.items()}),
         "DataPacks": COMP({
             "Enabled": LIST([STR("vanilla"), STR("file/StoryOfEvil")]),
